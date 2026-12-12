@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Paper index one corresponds to Lean index zero and the prime two. The denominator in its factor equals one.",
+      "clause": "prime-indexing",
+      "conclusion": "The product uses the prime at every consecutive index. The denominator in each factor subtracts one from the same prime as in its numerator.",
+      "definitions": "The zero-based enumeration of prime naturals gives the paper’s ordered primes after lowering each paper subscript by one.",
+      "dependencies": "Mathlib supplies the enumeration of prime naturals and the finite interval product that expresses the consecutive factors.",
+      "hypotheses": "The starting index and candidate length are positive. The resulting interval begins at a valid paper index and contains at least one factor.",
+      "nonvacuity": "There are infinitely many primes, so every index in the finite interval refers to a prime and every denominator is positive.",
+      "quantifiers": "Each positive paper index selects a prime, and the product traverses consecutive indices from the starting prime.",
+      "scope_and_credit": "Zelinsky identifies the ordered prime enumeration in the threshold-length definition on printed page three of the published article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A candidate of length one uses exactly the starting prime. Equality with the threshold leaves a candidate ineligible. The target uses the length at positive indices.",
+      "clause": "threshold-definition",
+      "conclusion": "The local threshold length is the smallest positive length giving a crossing, as in the paper’s definition at the corresponding starting prime.",
+      "definitions": "The natural-number infimum selects the least eligible length. The half-open zero-based interval contains exactly the factors in the inclusive one-based product.",
+      "dependencies": "The definition uses Mathlib for natural-number infimum, prime enumeration, finite products and real division. A crossing exists by reciprocal prime divergence.",
+      "hypotheses": "The length is at least one and the comparison is strict in the reals, with the threshold below the product. Each prime factor has a nonzero denominator.",
+      "nonvacuity": "The reciprocal prime sum diverges after deleting any finite prefix. Each logarithmic product factor is at least the corresponding reciprocal prime, so each finite threshold is exceeded.",
+      "quantifiers": "The length is defined for every real threshold greater than one and every positive starting index. The minimum ranges over qualifying positive natural lengths.",
+      "scope_and_credit": "The general threshold length is defined by Zelinsky on printed page three. The same page relates the threshold of two to Norton’s length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Starting index one is included. For a positive right-hand side, equality using natural subtraction forces a positive difference and agrees with integer equality.",
+      "clause": "positive-difference-range",
+      "conclusion": "The frozen proposition affirms that each positive integer occurs as a first difference for every admissible threshold.",
+      "definitions": "The first difference is the length at the next index minus the length at the chosen index, with the same threshold in both terms.",
+      "dependencies": "The statement uses the local least positive crossing length in Mathlib. The fixed Trureturing refutation applies to the specialization at the threshold of two.",
+      "hypotheses": "The real threshold is strictly greater than one, the requested difference is a positive natural, and the starting index is at least one.",
+      "nonvacuity": "There are admissible thresholds, including two, and positive prescribed values. Both crossing lengths in the difference exist by reciprocal prime divergence.",
+      "quantifiers": "For every real threshold greater than one and every positive integer value the target asks for a positive starting index, which may depend on both inputs.",
+      "scope_and_credit": "Zelinsky poses the fifth question after Conjecture Twenty-Seven on printed page fourteen. The later Trureturing declaration refutes the threshold of two over all positive starting indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "527118adc608b6fe490a1e6f5f324b3587709f0903cc57c56f0893fe81ec4804",
+  "repository": "lean4human/L4H-20261212-014808-697E-PrimeProductThresholdFirstDifferenceRange",
+  "reviewer_operation": "site-review-0TNqrfdQA-MGqjZSnm22SQYq6Hbzl0p7jyYlgE3LooU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the complete fifth item on printed page fourteen, including the universal threshold quantifier from the introductory sentence. The clauses cover the ordered primes on printed page three, strict crossing at the least positive length, and occurrence of every positive difference at some positive index. The affirmative formulation preserves the proposition whose negation follows from the cited result at the threshold of two.",
+  "source_digest": "69281c5772c171afa0809caad1b631fa5364e4896db6b2d193fa9077b4c9b4e0",
+  "target_id": "proposition"
+}
