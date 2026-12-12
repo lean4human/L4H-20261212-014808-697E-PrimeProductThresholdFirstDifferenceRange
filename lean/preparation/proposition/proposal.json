@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The primes $P_j$ are indexed in increasing order, with $P_1=2$.",
+      "id": "prime-indexing",
+      "lean_fragment": "      Finset.prod (Finset.Ico (n - 1) (n - 1 + k)) (fun i =>\n        let p : ℝ := Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real number $\\alpha>1$ and each positive integer $n$, let $a_\\alpha(n)$ be the least positive integer $k$ such that\n\n$$\\prod_{j=n}^{n+k-1}\\frac{P_j}{P_j-1}>\\alpha.$$",
+      "id": "threshold-definition",
+      "lean_fragment": "  let thresholdLength (α : ℝ) (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧ α <\n      Finset.prod (Finset.Ico (n - 1) (n - 1 + k)) (fun i =>\n        let p : ℝ := Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real number $\\alpha>1$ and every positive integer $m$, there is a positive integer $n$ with $a_\\alpha(n+1)-a_\\alpha(n)=m$?",
+      "id": "positive-difference-range",
+      "lean_fragment": "        p / (p - 1))}\n  ∀ α : ℝ, 1 < α → ∀ m : ℕ, 0 < m → ∃ n ≥ 1,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72540333b234e140594d7bcfab28bba50752ffb8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether, for each real threshold greater than one, every positive integer occurs as the difference of consecutive crossing lengths.",
+      "credit": "Joshua Zelinsky posed the general question in the fifth item on page fourteen of his 2023 article. Trureturing contributors supplied the cited formal refutation at the threshold of two.",
+      "motivation": "Zelinsky examines how moving the starting prime changes the least number of consecutive primes needed for the associated product to cross a prescribed threshold.",
+      "statement": "For each real number $\\alpha>1$ and each positive integer $n$, let $a_\\alpha(n)$ be the least positive integer $k$ such that\n\n$$\\prod_{j=n}^{n+k-1}\\frac{P_j}{P_j-1}>\\alpha.$$\n\nIs it true that for every real number $\\alpha>1$ and every positive integer $m$, there is a positive integer $n$ with $a_\\alpha(n+1)-a_\\alpha(n)=m$?",
+      "title": "Zelinsky’s question on the range of first differences of prime-product threshold lengths"
+    },
+    "zh": {
+      "contribution": "形式化命题断言，对每个严格大于一的实数阈值，每个正整数都能表示为某个正起始指标处的后一项阈值长度减去前一项阈值长度。",
+      "credit": "约书亚·泽林斯基在二〇二三年论文第十四页第五问提出一般问题。所引 Trureturing 贡献者给出了阈值为二、涵盖所有正起始指标的形式化否证。",
+      "motivation": "泽林斯基考察起始素数向后移动一位时，连续素数对应因子的乘积首次越过给定阈值所需的最短长度如何变化。",
+      "statement": "对每个实数 $\\alpha>1$ 和每个正整数 $n$，令 $a_\\alpha(n)$ 为使下式成立的最小正整数 $k$。\n\n$$\\prod_{j=n}^{n+k-1}\\frac{P_j}{P_j-1}>\\alpha.$$\n\n是否对每个实数 $\\alpha>1$ 及每个正整数 $m$，都存在正整数 $n$，使得 $a_\\alpha(n+1)-a_\\alpha(n)=m$？",
+      "title": "泽林斯基关于素数乘积阈值长度一阶差分值域的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014808-697E-PrimeProductThresholdFirstDifferenceRange",
+  "review_scope": {
+    "boundary_cases": "The first starting prime is two, index one is allowed, and equality with the threshold leaves a length ineligible. A length of one contributes exactly one factor.",
+    "correspondence": {
+      "conclusion": "The difference between the next and current lengths must equal the specified positive value, with the threshold held fixed.",
+      "correspondence": "The frozen Lean target lowers paper indices by one in the prime enumeration, uses a natural infimum for the minimum, and preserves the positive equality and quantifier order.",
+      "definitions": "Printed page three takes the least positive length for which the consecutive product strictly exceeds the threshold. Each factor is the corresponding prime divided by one less than that prime.",
+      "hypotheses": "The real threshold exceeds one, the prescribed value is a positive integer, and the witness is a positive starting index in the ordered prime sequence.",
+      "reviewer": "site-review-0TNqrfdQA-MGqjZSnm22SQYq6Hbzl0p7jyYlgE3LooU",
+      "scope": "The target is the complete affirmative assertion of the fifth question on printed page fourteen. The threshold of two supplies a counterexample to that universal assertion.",
+      "source_statement": "On printed page fourteen Zelinsky asks whether the first difference takes every positive integer value. The introductory sentence quantifies over all real thresholds greater than one."
+    },
+    "dependencies": "The target imports Mathlib for the real numbers and the enumeration, product and infimum operations. The fixed Trureturing declaration is the cited later refutation.",
+    "domains": "The threshold and product comparison are real. The prescribed value, starting index and length are positive naturals. For a positive prescribed value, natural subtraction gives the same equality as integer subtraction.",
+    "nonvacuity": "For each starting prime, the tail of the sum of reciprocal primes diverges. The logarithm of each product factor is at least the reciprocal of its prime, so each finite threshold is exceeded at some positive length.",
+    "preparer": "site-publication-72540333b234e140594d7bcfab28bba50752ffb8",
+    "reviewer": "site-review-0TNqrfdQA-MGqjZSnm22SQYq6Hbzl0p7jyYlgE3LooU",
+    "source_sha256": "69281c5772c171afa0809caad1b631fa5364e4896db6b2d193fa9077b4c9b4e0",
+    "target_digest": "22c73174de08877be61621cb4ee136557bed3415d5e7f3c09416930fe6b5a2ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Two, printed page fourteen, fifth question in the list following Conjecture Twenty-Seven. The threshold length is defined in Section One on printed page three.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the question for all real thresholds greater than one. The cited Trureturing contributors refuted surjectivity at the threshold of two over all positive starting indices. This supplies a counterexample to the universal assertion.",
+    "revision": "72540333b234e140594d7bcfab28bba50752ffb8",
+    "sha256": "69281c5772c171afa0809caad1b631fa5364e4896db6b2d193fa9077b4c9b4e0"
+  },
+  "source_digest": "69281c5772c171afa0809caad1b631fa5364e4896db6b2d193fa9077b4c9b4e0",
+  "sources": {
+    "README.md": {
+      "sha256": "69281c5772c171afa0809caad1b631fa5364e4896db6b2d193fa9077b4c9b4e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let thresholdLength (α : ℝ) (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧ α <\n      Finset.prod (Finset.Ico (n - 1) (n - 1 + k)) (fun i =>\n        let p : ℝ := Nat.nth Nat.Prime i\n        p / (p - 1))}\n  ∀ α : ℝ, 1 < α → ∀ m : ℕ, 0 < m → ∃ n ≥ 1,\n    thresholdLength α (n + 1) - thresholdLength α n = m\n",
+    "state": "preparing",
+    "target_digest": "22c73174de08877be61621cb4ee136557bed3415d5e7f3c09416930fe6b5a2ce"
+  },
+  "target_id": "proposition"
+}

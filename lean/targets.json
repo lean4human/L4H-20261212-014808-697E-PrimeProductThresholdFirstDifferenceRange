@@ -24,6 +24,30 @@
           "value": "这道题研究阈值可变时，连续素数乘积首次越过阈值所需的最短长度，其一阶差分能取到哪些正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first starting prime is two, index one is allowed, and equality with the threshold leaves a length ineligible. A length of one contributes exactly one factor.",
+        "correspondence": {
+          "conclusion": "The difference between the next and current lengths must equal the specified positive value, with the threshold held fixed.",
+          "correspondence": "The frozen Lean target lowers paper indices by one in the prime enumeration, uses a natural infimum for the minimum, and preserves the positive equality and quantifier order.",
+          "definitions": "Printed page three takes the least positive length for which the consecutive product strictly exceeds the threshold. Each factor is the corresponding prime divided by one less than that prime.",
+          "hypotheses": "The real threshold exceeds one, the prescribed value is a positive integer, and the witness is a positive starting index in the ordered prime sequence.",
+          "reviewer": "site-review-0TNqrfdQA-MGqjZSnm22SQYq6Hbzl0p7jyYlgE3LooU",
+          "scope": "The target is the complete affirmative assertion of the fifth question on printed page fourteen. The threshold of two supplies a counterexample to that universal assertion.",
+          "source_statement": "On printed page fourteen Zelinsky asks whether the first difference takes every positive integer value. The introductory sentence quantifies over all real thresholds greater than one."
+        },
+        "dependencies": "The target imports Mathlib for the real numbers and the enumeration, product and infimum operations. The fixed Trureturing declaration is the cited later refutation.",
+        "domains": "The threshold and product comparison are real. The prescribed value, starting index and length are positive naturals. For a positive prescribed value, natural subtraction gives the same equality as integer subtraction.",
+        "evidence": {
+          "audit_sha256": "679278c73daf0492f26f4f490288eecbbfd85f06da92e13a902cda580e4fdbfd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "527118adc608b6fe490a1e6f5f324b3587709f0903cc57c56f0893fe81ec4804"
+        },
+        "nonvacuity": "For each starting prime, the tail of the sum of reciprocal primes diverges. The logarithm of each product factor is at least the reciprocal of its prime, so each finite threshold is exceeded at some positive length.",
+        "preparer": "site-publication-72540333b234e140594d7bcfab28bba50752ffb8",
+        "reviewer": "site-review-0TNqrfdQA-MGqjZSnm22SQYq6Hbzl0p7jyYlgE3LooU",
+        "source_sha256": "69281c5772c171afa0809caad1b631fa5364e4896db6b2d193fa9077b4c9b4e0",
+        "target_digest": "22c73174de08877be61621cb4ee136557bed3415d5e7f3c09416930fe6b5a2ce"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "72540333b234e140594d7bcfab28bba50752ffb8",
         "sha256": "69281c5772c171afa0809caad1b631fa5364e4896db6b2d193fa9077b4c9b4e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22c73174de08877be61621cb4ee136557bed3415d5e7f3c09416930fe6b5a2ce"
     }
   }
